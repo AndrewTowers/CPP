@@ -1,15 +1,14 @@
 #include "Fixed.hpp"
+#include "Point.hpp"
 
 int main( void ) {
-    Fixed a;
-    Fixed const b( Fixed( 5.05f ) * Fixed( 2 ) );
-    std::cout << a << std::endl;
-    std::cout << ++a << std::endl;
-    std::cout << a << std::endl;
-    std::cout << a++ << std::endl;
-    std::cout << a << std::endl;
-    std::cout << b << std::endl;
-    std::cout << Fixed::max( a, b ) << std::endl;
+    Point a(0, 0), b(10, 0), c(0, 10);
+
+    bsp(a, b, c, Point(2, 2));    // true  (dentro)
+    bsp(a, b, c, Point(10, 10));  // false (fuera)
+    bsp(a, b, c, Point(0, 0));    // false (vértice)
+    bsp(a, b, c, Point(5, 0));    // false (sobre una arista)
+    bsp(a, b, c, Point(5, 5));    // false (justo en la hipotenusa)
     return 0;
 }
 
