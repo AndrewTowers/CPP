@@ -1,9 +1,9 @@
-NAME= ClapTrap
+NAME= DiamondTrap
 CC= c++
 CFLAGS= -Wall -Wextra -Werror -std=c++98
-SRCS= main.cpp ClapTrap.cpp
+SRCS= main.cpp ClapTrap.cpp ScavTrap.cpp FragTrap.cpp DiamondTrap.cpp
 OBJS= $(SRCS:.cpp=.o)
-HEADERS= ClapTrap.hpp
+HEADERS= ClapTrap.hpp ScavTrap.hpp FragTrap.hpp DiamondTrap.hpp
 
 all: $(NAME)
 
